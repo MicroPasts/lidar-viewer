@@ -28,6 +28,7 @@
     "dist",
     "types",
     "examples",
+    "scripts",
     "README.md",
     "LICENSE"
   ],
@@ -59,11 +60,11 @@
   "author": "MicroPasts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/micropasts/lidar-viewer.git"
+    "url": "https://github.com/MicroPasts/lidar-viewer.git"
   },
-  "homepage": "https://micropasts.github.io/lidar-viewer/",
+  "homepage": "https://MicroPasts.github.io/lidar-viewer/",
   "bugs": {
-    "url": "https://github.com/micropasts/lidar-viewer/issues"
+    "url": "https://github.com/MicroPasts/lidar-viewer/issues"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

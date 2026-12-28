@@ -108,7 +108,7 @@ export function Navbar({ currentRoute, onNavigate, onJump, dark, onToggleDark })
         {/* External Actions & Theme Toggle */}
         <div className="flex items-center gap-4 text-xs font-bold text-[#0f172a] dark:text-[#f1f5f9]">
           <a
-            href="https://github.com/micropasts/lidar-viewer"
+            href="https://github.com/MicroPasts/lidar-viewer"
             target="_blank"
             rel="noreferrer"
             aria-label="MicroPasts LiDAR Viewer on GitHub"

@@ -2,11 +2,12 @@
 
 [![npm version](https://img.shields.io/npm/v/%40micropasts%2Flidar-viewer)](https://www.npmjs.com/package/@micropasts/lidar-viewer)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-4338ca)](https://micropasts.github.io/lidar-viewer/)
+[![CI](https://github.com/MicroPasts/lidar-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/MicroPasts/lidar-viewer/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-4338ca)](https://MicroPasts.github.io/lidar-viewer/)
 
 A modular, zero-backend, open-source LiDAR & point-cloud viewer web component (`<micropasts-lidar-viewer>`) and React library tailored for **archaeological landscapes, hillforts, ridge-and-furrow earthworks, historic buildings, caves, and museum scan archives**.
 
-Follows the architectural conventions and UI design language of [`micropasts/glb-viewer`](https://github.com/micropasts/glb-viewer), [`micropasts/dicom-viewer`](https://github.com/micropasts/dicom-viewer), and [`micropasts/rti-viewer`](https://github.com/micropasts/rti-viewer).
+Follows the architectural conventions and UI design language of [`MicroPasts/glb-viewer`](https://github.com/MicroPasts/glb-viewer), [`MicroPasts/dicom-viewer`](https://github.com/MicroPasts/dicom-viewer), and [`MicroPasts/rti-viewer`](https://github.com/MicroPasts/rti-viewer).
 
 ---
 

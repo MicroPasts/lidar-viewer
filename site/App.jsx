@@ -136,7 +136,7 @@ export default function App() {
                   ELSEWHERE
                 </span>
                 <a
-                  href="https://github.com/micropasts/lidar-viewer"
+                  href="https://github.com/MicroPasts/lidar-viewer"
                   target="_blank"
                   rel="noreferrer"
                   className="w-fit transition-colors hover:text-[#f0c77e]"
