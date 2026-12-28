@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow DOM Isolation Example — @micropasts/lidar-viewer</title>
+    <!-- Aggressive host page CSS to verify Shadow DOM encapsulation -->
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: system-ui, sans-serif;
+      }
+      button {
+        background: red !important;
+        color: yellow !important;
+        border: 4px dashed lime !important;
+        padding: 12px 18px !important;
+        font-size: 18px !important;
+      }
+      select,
+      input {
+        background: magenta !important;
+        color: cyan !important;
+      }
+      .host-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        gap: 12px;
+      }
+      .event-log {
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: #020617;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="host-banner">
+      <div>
+        <h1 style="margin: 0; font-size: 1.25rem;">Shadow DOM Style Isolation Test</h1>
+        <p style="margin: 4px 0 0; font-size: 0.875rem; color: #94a3b8;">
+          The outer page enforces aggressive <code>button { background: red !important; }</code> rules.
+          All controls inside <code>&lt;micropasts-lidar-viewer&gt;</code> remain completely isolated.
+        </p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="host-mode-btn" type="button">Host Button: Cycle Colour Mode</button>
+        <button id="host-profile-btn" type="button">Host Button: Toggle Profile</button>
+      </div>
+    </div>
+
+    <micropasts-lidar-viewer
+      id="viewer"
+      src="synthetic://chalk-downland"
+      theme="dark"
+      colour-mode="elevation"
+      point-budget="2000000"
+      show-metadata="false"
+      show-profile="false"
+      style="display: block; height: 640px; width: 100%;"
+    ></micropasts-lidar-viewer>
+
+    <div id="event-log" class="event-log">DOM Event Log: waiting for lidar-loaded…</div>
+
+    <!-- Load React 18 UMD peer dependencies + @micropasts/lidar-viewer UMD bundle -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="../dist/lidar-viewer.umd.cjs"></script>
+    <script>
+      const viewer = document.getElementById('viewer');
+      const modeBtn = document.getElementById('host-mode-btn');
+      const profileBtn = document.getElementById('host-profile-btn');
+      const logEl = document.getElementById('event-log');
+      const modes = ['elevation', 'hillshade', 'classification', 'intensity', 'rgb'];
+      let modeIndex = 0;
+
+      const logEvent = (name, detail) => {
+        logEl.textContent = `Last DOM Event → ${name}: ${JSON.stringify(detail).slice(0, 180)}`;
+        console.log(name, detail);
+      };
+
+      modeBtn.addEventListener('click', () => {
+        modeIndex = (modeIndex + 1) % modes.length;
+        viewer.colourMode = modes[modeIndex];
+      });
+
+      profileBtn.addEventListener('click', () => {
+        viewer.showProfile = !viewer.showProfile;
+      });
+
+      viewer.addEventListener('lidar-loaded', (e) => logEvent('lidar-loaded', e.detail));
+      viewer.addEventListener('filter-change', (e) => logEvent('filter-change', e.detail));
+      viewer.addEventListener('camera-change', (e) => logEvent('camera-change', e.detail));
+      viewer.addEventListener('profile-change', (e) => logEvent('profile-change', e.detail));
+      viewer.addEventListener('lidar-error', (e) => logEvent('lidar-error', e.detail));
+    </script>
+  </body>
+</html>

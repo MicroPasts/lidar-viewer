@@ -1,0 +1,94 @@
+{
+  "name": "@micropasts/lidar-viewer",
+  "version": "0.1.0",
+  "description": "Shadow DOM archaeological, landscape, and museum LiDAR & point-cloud viewer web component and React library",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "browserslist": [
+    "defaults"
+  ],
+  "main": "./dist/lidar-viewer.umd.cjs",
+  "module": "./dist/lidar-viewer.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/lidar-viewer.js",
+      "require": "./dist/lidar-viewer.umd.cjs"
+    },
+    "./web-component": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/lidar-viewer.js"
+    }
+  },
+  "files": [
+    "dist",
+    "types",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:docs": "vite build --mode docs",
+    "preview:docs": "vite preview --mode docs",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "lidar",
+    "point-cloud",
+    "archaeology",
+    "landscape-archaeology",
+    "museum",
+    "copc",
+    "las",
+    "laz",
+    "ept",
+    "ply",
+    "webgl",
+    "web-component",
+    "shadow-dom",
+    "micropasts",
+    "cultural-heritage"
+  ],
+  "author": "MicroPasts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/micropasts/lidar-viewer.git"
+  },
+  "homepage": "https://micropasts.github.io/lidar-viewer/",
+  "bugs": {
+    "url": "https://github.com/micropasts/lidar-viewer/issues"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "geotiff": "^3.0.5",
+    "laz-perf": "^0.0.6",
+    "lucide-react": "^0.468.0",
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.16",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.21.5": true,
+    "fsevents@2.3.3": true
+  }
+}
