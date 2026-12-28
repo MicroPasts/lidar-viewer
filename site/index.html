@@ -2,14 +2,93 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="./logos/micropasts-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f8fafc" />
+    <link rel="icon" type="image/jpeg" href="./logos/micropasts-logo.jpg" />
+    <link rel="apple-touch-icon" href="./logos/micropasts-logo.jpg" />
+    <link rel="canonical" href="https://micropasts.github.io/lidar-viewer/" />
+
     <title>MicroPasts LiDAR Viewer — Archaeological &amp; Museum Point-Cloud Viewer</title>
     <meta
       name="description"
-      content="Zero-backend Shadow DOM web component and React library for inspecting archaeological landscapes, hillforts, ridge-and-furrow earthworks, historic buildings, caves, and museum LiDAR point clouds."
+      content="Zero-backend Shadow DOM web component and React library for inspecting archaeological landscapes, hillforts, ridge-and-furrow earthworks, historic buildings, caves, and museum LiDAR point clouds (.laz, .las, GeoTIFF, COPC, PLY) with canopy stripping and live Historic England NHLE overlays."
     />
+    <meta
+      name="keywords"
+      content="LiDAR, point cloud, archaeology, landscape archaeology, museum, LAZ, LAS, GeoTIFF, DTM, VOM, Historic England, Scheduled Monuments, MapLibre, Shadow DOM, WebGL, MicroPasts, cultural heritage"
+    />
+    <meta name="author" content="MicroPasts" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="MicroPasts LiDAR Viewer" />
+    <meta property="og:url" content="https://micropasts.github.io/lidar-viewer/" />
+    <meta
+      property="og:title"
+      content="MicroPasts LiDAR Viewer — Archaeological &amp; Museum Point-Cloud Viewer"
+    />
+    <meta
+      property="og:description"
+      content="Zero-backend Shadow DOM 3D LiDAR viewer for .laz, .las, and GeoTIFF (DTM/VOM/DSM) datasets with bare-earth canopy stripping, MapLibre context maps, and live Historic England NHLE overlays."
+    />
+    <meta property="og:image" content="https://micropasts.github.io/lidar-viewer/og-image.png" />
+    <meta
+      property="og:image:secure_url"
+      content="https://micropasts.github.io/lidar-viewer/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="MicroPasts LiDAR Viewer showing 3D archaeological chalk-downland earthworks with hypsometric relief shading and Historic England Scheduled Monument boundary overlays"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://micropasts.github.io/lidar-viewer/" />
+    <meta
+      name="twitter:title"
+      content="MicroPasts LiDAR Viewer — Archaeological &amp; Museum Point-Cloud Viewer"
+    />
+    <meta
+      name="twitter:description"
+      content="Zero-backend Shadow DOM 3D LiDAR viewer for .laz, .las, and GeoTIFF datasets with bare-earth canopy stripping, MapLibre sync, and live Historic England NHLE overlays."
+    />
+    <meta name="twitter:image" content="https://micropasts.github.io/lidar-viewer/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="MicroPasts LiDAR Viewer showing 3D archaeological chalk-downland earthworks with hypsometric relief shading and Historic England Scheduled Monument boundary overlays"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MicroPasts LiDAR Viewer",
+        "alternateName": "@micropasts/lidar-viewer",
+        "applicationCategory": "ScientificApplication",
+        "operatingSystem": "Web Browser",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://micropasts.github.io/lidar-viewer/",
+        "codeRepository": "https://github.com/micropasts/lidar-viewer",
+        "image": "https://micropasts.github.io/lidar-viewer/og-image.png",
+        "description": "Zero-backend Shadow DOM web component and React library for archaeological, landscape, and museum LiDAR point clouds and GeoTIFF elevation models.",
+        "author": {
+          "@type": "Organization",
+          "name": "MicroPasts",
+          "url": "https://github.com/micropasts"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "GBP"
+        }
+      }
+    </script>
   </head>
   <body class="bg-[#f8fafc] text-[#0f172a] dark:bg-[#020617] dark:text-[#f1f5f9] antialiased selection:bg-indigo-500/25 selection:text-indigo-900 dark:selection:text-indigo-200">
     <div id="root"></div>
